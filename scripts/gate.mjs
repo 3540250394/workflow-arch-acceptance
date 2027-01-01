@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// 通用工作流架构验收 gate（v2 · 发布闸）
+// agent-behavior-acceptance · 行为验收发布闸（gate v2）
 // 用法:
-//   node arch_gate.mjs --project <dir> [--run "<cmd>" | --contract <file> [--adapter <file>] | --input <result.json>]
+//   node gate.mjs --project <dir> [--run "<cmd>" | --contract <file> [--adapter <file>] | --input <result.json>]
 //                      [--expected <ids.json|"G01,G02">] [--freeze] [--stress] [--repeat N]
 //                      [--require-evidence] [--require-baseline] [--allow-stale]
 //                      [--accept-contract-change] [--out <report.md>] [--json <result.json>]
@@ -43,7 +43,7 @@ const { flags, vals } = parseArgv(process.argv.slice(2))
 const val = (k, d = null) => (vals.has(k) && vals.get(k) !== true ? String(vals.get(k)) : d)
 
 if (flags.has('help')) {
-  console.log(`arch_gate v2 · 工作流架构验收发布闸
+  console.log(`behavior gate v2 · Agent 行为验收发布闸
 
 取证方式（三选一，优先运行时）：
   --run "<cmd>"                     跑一个 e2e 执行器，读它 stdout 的 JSON
@@ -62,7 +62,7 @@ if (flags.has('help')) {
   --accept-contract-change       契约摘要变了，明确批准并更新基线
 
 输出：
-  --out <report.md>              默认 <project>/arch-acceptance-report.md
+  --out <report.md>              默认 <project>/behavior-gate-report.md
   --json <result.json>           机读结果，可喂给别的技能（形状见 SKILL.md）
 
 退出码：0 PASS | 1 CONTRACT_FAIL | 2 IDEA_BLOCKED | 4 STRESS_FAIL | 3 执行器错误`)
@@ -83,9 +83,9 @@ const requireBaseline = flags.has('require-baseline')
 const allowStale = flags.has('allow-stale')
 const maxAge = Math.max(1, parseInt(val('max-age', '300'), 10) || 300)
 const acceptContractChange = flags.has('accept-contract-change')
-const outFile = resolve(val('out', join(project, 'arch-acceptance-report.md')))
+const outFile = resolve(val('out', join(project, 'behavior-gate-report.md')))
 const jsonFile = val('json') ? resolve(val('json')) : null
-const baselinePath = join(project, 'arch-acceptance-baseline.json')
+const baselinePath = join(project, 'behavior-gate-baseline.json')
 
 const die = (msg, code = 3) => { console.error(msg); process.exit(code) }
 
@@ -101,7 +101,7 @@ if (!contractFile && !runCmd && !inputArg) {
       if (e.name === 'node_modules' || e.name.startsWith('.') || e.name === 'dist' || e.name === 'build') continue
       const p = join(dir, e.name)
       if (e.isDirectory()) scan(p, depth - 1)
-      else if (/\.contract\.(mjs|cjs|js)$/i.test(e.name) || /architecture.*contract/i.test(e.name)) cands.push(p)
+      else if (/\.contract\.(mjs|cjs|js)$/i.test(e.name) || /(architecture|behavior).*contract/i.test(e.name)) cands.push(p)
     }
   }
   scan(project, 2)
@@ -405,7 +405,7 @@ const rerun = `node "${process.argv[1]}" ${rerunArgs.join(' ')}`
 // ---------- 报告 ----------
 const pad = s => String(s).padEnd(9)
 const L = []
-L.push('# 工作流架构验收报告', '')
+L.push('# Agent 行为验收报告', '')
 L.push(`- 总体判定：**${overall}**（退出码 ${exitCode}）`)
 L.push(`- runId：\`${runId}\``)
 L.push(`- gate 启动：${gateStartedAt}`)

@@ -1,0 +1,25 @@
+{
+  "name": "agent-behavior-acceptance",
+  "version": "2.0.0",
+  "description": "A release gate for agent and workflow runtimes: it doesn't read your code, it watches it run. No evidence, no pass.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "gate": "node scripts/gate.mjs",
+    "demo:contract": "node scripts/gate.mjs --project . --contract examples/behavior.contract.mjs",
+    "demo:e2e": "node scripts/gate.mjs --project . --run \"node examples/e2e-acceptance.mjs\" --require-evidence",
+    "demo:red": "node scripts/gate.mjs --project . --run \"node examples/e2e-acceptance.mjs --fake=sequential\" --require-evidence"
+  },
+  "keywords": [
+    "acceptance-testing",
+    "agent",
+    "behaviour",
+    "e2e",
+    "release-gate",
+    "workflow-engine"
+  ],
+  "license": "MIT",
+  "private": true
+}

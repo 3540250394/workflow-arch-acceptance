@@ -1,5 +1,5 @@
 node_modules/
-arch-acceptance-report.md
-arch-acceptance-baseline.json
+behavior-gate-report.md
+behavior-gate-baseline.json
 .verify/
 *.log

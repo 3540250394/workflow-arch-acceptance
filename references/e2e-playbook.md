@@ -1,6 +1,6 @@
 # 通用 e2e 验收执行器 playbook
 
-没有契约、也没有现成测试时的做法：写一个黑盒 e2e 脚本，从外部驱动被测引擎，把"看到的行为"变成统一 JSON 吐给 `arch_gate.mjs`。
+没有契约、也没有现成测试时的做法：写一个黑盒 e2e 脚本，从外部驱动被测引擎，把"看到的行为"变成统一 JSON 吐给 `scripts/gate.mjs`。
 
 ## 输出格式（必须）
 
@@ -140,7 +140,7 @@ console.log(JSON.stringify({ runId, startedAt: new Date().toISOString(), cases }
 process.exitCode = cases.every(c => c.status === 'PASS') ? 0 : 1
 ```
 
-跑 gate：`node arch_gate.mjs --project <项目> --run "node e2e-acceptance.mjs" --require-evidence --repeat 3`
+跑 gate：`node scripts/gate.mjs --project <项目> --run "node e2e-acceptance.mjs" --require-evidence --repeat 3`
 
 ## 写执行器的硬规矩
 
