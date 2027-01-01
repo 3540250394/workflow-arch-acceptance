@@ -394,9 +394,10 @@ const DEFAULT_ADVICE = { meaning: '看 reason 原话里断言的第一个不满�
 const adviceFor = r => ADVICE.find(a => a.re.test(`${r.id} ${r.title} ${r.reason}`)) || DEFAULT_ADVICE
 
 // ---------- 复跑命令 ----------
+// 复跑命令里的路径一律写绝对：报告被转发或换个 cwd 再跑时，相对路径就找不着了。
 const rerunArgs = [`--project "${project}"`]
 if (runCmd) rerunArgs.push(`--run "${runCmd}"`)
-else if (contractFile) rerunArgs.push(`--contract "${contractFile}"` + (adapterArg ? ` --adapter "${adapterArg}"` : ''))
+else if (contractFile) rerunArgs.push(`--contract "${contractFile}"` + (adapterArg ? ` --adapter "${resolve(adapterArg)}"` : ''))
 else rerunArgs.push(`--input "${resolve(inputArg)}"`)
 rerunArgs.push('--require-evidence')
 if (stressMode) rerunArgs.push('--stress')
