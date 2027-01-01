@@ -1,3 +1,5 @@
 node_modules/
 arch-acceptance-report.md
+arch-acceptance-baseline.json
+.verify/
 *.log
